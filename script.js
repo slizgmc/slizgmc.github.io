@@ -71,6 +71,7 @@ dropButton.addEventListener('click', () => {
     } else if (bricks === colors.length) {
       finished = true;
       count.textContent = 'Brawo! Cała wieża stoi! ✨ Zagraj jeszcze raz.';
+      celebrate();
     } else {
       previousOffset = offset;
       previousWidth = blockWidth;
@@ -83,3 +84,43 @@ dropButton.addEventListener('click', () => {
 });
 resetButton.addEventListener('click', resetGame);
 resetGame();
+
+const ideas = [
+  'Kosmiczny statek dla bardzo małego odkrywcy 🚀',
+  'Zamek, w którym mieszka przyjazny smok 🐉',
+  'Samochód, który potrafi latać i pływać 🚗',
+  'Tajna baza ukryta na tropikalnej wyspie 🏝️',
+  'Robot, który robi najlepsze kanapki 🤖',
+  'Park rozrywki dla klockowych zwierzaków 🎡',
+  'Łódź podwodna do odkrywania skarbów 🐙',
+  'Domek na drzewie z tajnym przejściem 🌳'
+];
+let ideaIndex = 0;
+const ideaText = document.getElementById('idea-text');
+const ideaCard = document.querySelector('.idea-card');
+document.getElementById('new-idea').addEventListener('click', () => {
+  // Avoid drawing the same idea twice in a row.
+  ideaIndex = (ideaIndex + 1 + Math.floor(Math.random() * (ideas.length - 1))) % ideas.length;
+  ideaText.textContent = ideas[ideaIndex];
+  ideaCard.classList.remove('pop');
+  void ideaCard.offsetWidth;
+  ideaCard.classList.add('pop');
+});
+
+function celebrate() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const layer = document.createElement('div');
+  layer.className = 'celebration';
+  layer.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 18; i += 1) {
+    const piece = document.createElement('span');
+    piece.className = 'celebration-piece';
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.backgroundColor = colors[i % colors.length];
+    piece.style.setProperty('--drift', `${Math.random() * 120 - 60}px`);
+    piece.style.animationDelay = `${Math.random() * 0.4}s`;
+    layer.appendChild(piece);
+  }
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 2300);
+}
