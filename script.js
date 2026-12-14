@@ -193,3 +193,42 @@ categoryButtons.forEach((button) => {
     button.focus();
   });
 });
+
+// Animate only while the pointer is moving, and skip touch and reduced-motion devices.
+if (window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+  const follower = document.createElement('span');
+  follower.className = 'cursor-brick';
+  follower.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(follower);
+  let targetX = 0;
+  let targetY = 0;
+  let currentX = 0;
+  let currentY = 0;
+  let frame = null;
+  let started = false;
+  function followPointer() {
+    currentX += (targetX - currentX) * 0.16;
+    currentY += (targetY - currentY) * 0.16;
+    follower.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) rotate(12deg)`;
+    if (Math.abs(targetX - currentX) + Math.abs(targetY - currentY) > 0.5) {
+      frame = requestAnimationFrame(followPointer);
+    } else {
+      frame = null;
+    }
+  }
+  document.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    targetX = event.clientX + 18;
+    targetY = event.clientY + 22;
+    if (!started) {
+      currentX = targetX;
+      currentY = targetY;
+      started = true;
+    }
+    follower.classList.add('is-visible');
+    if (frame === null) frame = requestAnimationFrame(followPointer);
+  }, { passive: true });
+  document.addEventListener('pointerout', (event) => {
+    if (!event.relatedTarget) follower.classList.remove('is-visible');
+  });
+}
