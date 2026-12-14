@@ -124,3 +124,49 @@ function celebrate() {
   document.body.appendChild(layer);
   setTimeout(() => layer.remove(), 2300);
 }
+
+document.querySelectorAll('.film-thumb[data-video-id]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const player = document.createElement('iframe');
+    player.src = `https://drive.google.com/file/d/${button.dataset.videoId}/preview`;
+    player.title = `${button.dataset.videoTitle} — film SlizgMC`;
+    player.allow = 'autoplay; fullscreen';
+    player.allowFullscreen = true;
+    const videoSection = document.getElementById(button.getAttribute('aria-controls'));
+    document.querySelectorAll('.shop-video').forEach((section) => {
+      section.querySelector('.shop-video-player').replaceChildren();
+      section.hidden = true;
+    });
+    videoSection.querySelector('h3').textContent = button.dataset.videoTitle;
+    videoSection.querySelector('.shop-video-player').replaceChildren(player);
+    videoSection.hidden = false;
+    videoSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    player.focus({ preventScroll: true });
+  });
+});
+
+const categoryButtons = document.querySelectorAll('.category-card[aria-controls]');
+function setCategoryOpen(button, open) {
+  const panel = document.getElementById(button.getAttribute('aria-controls'));
+  panel.hidden = !open;
+  button.setAttribute('aria-expanded', String(open));
+  if (!open) {
+    panel.querySelector('.shop-video-player').replaceChildren();
+    panel.querySelector('.shop-video').hidden = true;
+  }
+}
+categoryButtons.forEach((button) => {
+  const panel = document.getElementById(button.getAttribute('aria-controls'));
+  button.addEventListener('click', () => {
+    const open = panel.hidden;
+    categoryButtons.forEach((other) => setCategoryOpen(other, false));
+    if (open) {
+      setCategoryOpen(button, true);
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+  panel.querySelector('.close-category').addEventListener('click', () => {
+    setCategoryOpen(button, false);
+    button.focus();
+  });
+});
