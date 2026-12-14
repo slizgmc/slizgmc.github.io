@@ -1,17 +1,19 @@
-# SlizgMC
+# SlizgMC 🧱
 
-Prosta strona o klockach i recenzjach LEGO. Nie wymaga instalacji ani budowania — wystarczy otworzyć `index.html` albo uruchomić lokalny serwer:
+**Małe klocki. Wielkie pomysły!**
 
-```sh
-python3 -m http.server 8000
-```
+[SlizgMC](https://slizgmc.github.io/) to kolorowe miejsce dla młodych fanów klocków LEGO i kreatywnego budowania. Czekają tu filmy, pomysły na własne konstrukcje i trochę zabawy.
 
-Strona będzie dostępna pod adresem <http://localhost:8000>.
+## Co znajdziesz na stronie?
 
-## Publikacja na GitHub Pages
+- **Recenzje sklepów** — sprawdzamy, gdzie można znaleźć ciekawe zestawy.
+- **Recenzje zestawów** — przyglądamy się klockom i temu, co kryje się w pudełku.
+- **Zbuduj wieżę** — mała gra zręcznościowa dla tych, którzy lubią wyzwania.
+- **Klockowe wyzwania** — losowanie pomysłów, gdy brakuje inspiracji do budowania.
+- **Kanał WhatsApp** — miejsce na kolejne wiadomości od SlizgMC.
 
-1. Utwórz repozytorium na GitHubie i wyślij jego zawartość na gałąź `main`.
-2. W ustawieniach repozytorium wybierz **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-3. Po wypchnięciu zmian workflow `.github/workflows/deploy.yml` opublikuje stronę. Adres znajdziesz w ustawieniach Pages lub w wyniku zadania Actions. Workflow można też uruchomić ręcznie w zakładce Actions.
+Nowe filmy i klockowe przygody będą pojawiać się z czasem. Zaglądaj na [slizgmc.github.io](https://slizgmc.github.io/)!
 
-Strona używa ścieżek względnych, więc działa zarówno pod główną domeną, jak i w podkatalogu repozytorium. Karty filmów to na razie zapowiedzi; tytuły, opisy i linki do prawdziwych filmów można dodać w `index.html`.
+---
+
+LEGO® jest znakiem towarowym Grupy LEGO, która nie sponsoruje, nie autoryzuje ani nie wspiera tej strony.
