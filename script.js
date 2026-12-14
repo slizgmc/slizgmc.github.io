@@ -13,6 +13,7 @@ const blockHeight = 27;
 let bricks = 0;
 let previousOffset = 0;
 let previousWidth = 210;
+let placedBricks = [];
 let busy = false;
 let finished = false;
 let timer;
@@ -34,11 +35,29 @@ function resetGame() {
   bricks = 0;
   previousOffset = 0;
   previousWidth = 210;
+  placedBricks = [];
   busy = false;
   finished = false;
   dropButton.disabled = false;
   count.textContent = 'Gotowe? Upuść pierwszy klocek!';
   prepareBrick();
+}
+
+// Check the center of mass above every supporting brick, not only the top pair.
+function instabilityDirection(stack) {
+  let mass = 0;
+  let moment = 0;
+  for (let i = stack.length - 1; i >= 0; i -= 1) {
+    mass += stack[i].width;
+    moment += stack[i].offset * stack[i].width;
+    const support = i === 0 ? { offset: 0, width: 210 } : stack[i - 1];
+    const center = moment / mass;
+    const safeHalfWidth = Math.max(0, support.width / 2 - 8);
+    if (Math.abs(center - support.offset) > safeHalfWidth) {
+      return center < support.offset ? 'left' : 'right';
+    }
+  }
+  return null;
 }
 
 dropButton.addEventListener('click', () => {
@@ -64,9 +83,13 @@ dropButton.addEventListener('click', () => {
     bricks += 1;
     // The center of the new brick must have enough support underneath.
     const supportedDistance = Math.min(previousWidth / 2, (previousWidth + blockWidth) / 2 - 20);
-    if (Math.abs(offset - previousOffset) > supportedDistance) {
+    placedBricks.push({ offset, width: blockWidth });
+    const direction = Math.abs(offset - previousOffset) > supportedDistance
+      ? (offset < previousOffset ? 'left' : 'right')
+      : instabilityDirection(placedBricks);
+    if (direction) {
       finished = true;
-      tower.classList.add(offset < previousOffset ? 'is-falling-left' : 'is-falling-right');
+      tower.classList.add(`is-falling-${direction}`);
       count.textContent = `Ojej, wieża się przewróciła! Ułożone klocki: ${bricks - 1}. Spróbuj jeszcze raz!`;
     } else if (bricks === colors.length) {
       finished = true;
