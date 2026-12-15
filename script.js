@@ -137,7 +137,7 @@ function celebrate() {
   layer.setAttribute('aria-hidden', 'true');
   for (let i = 0; i < 18; i += 1) {
     const piece = document.createElement('span');
-    piece.className = 'celebration-piece';
+    piece.className = 'celebration-piece celebration-brick';
     piece.style.left = `${Math.random() * 100}%`;
     piece.style.backgroundColor = colors[i % colors.length];
     piece.style.setProperty('--drift', `${Math.random() * 120 - 60}px`);
@@ -232,3 +232,39 @@ if (window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-m
     if (!event.relatedTarget) follower.classList.remove('is-visible');
   });
 }
+
+// Add the entrance animation only when a category first comes into view.
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const categoryGrid = document.querySelector('.category-grid');
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    if (entries[0].isIntersecting) {
+      categoryGrid.classList.add('categories-arrived');
+      observer.disconnect();
+    }
+  }, { threshold: 0.15 });
+  revealObserver.observe(categoryGrid);
+}
+
+function scatterBricks(origin) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const rect = origin.getBoundingClientRect();
+  for (let i = 0; i < 8; i += 1) {
+    const brick = document.createElement('span');
+    brick.className = 'scatter-brick';
+    brick.setAttribute('aria-hidden', 'true');
+    brick.style.left = `${rect.left + rect.width / 2}px`;
+    brick.style.top = `${rect.top + rect.height / 2}px`;
+    brick.style.backgroundColor = colors[i % colors.length];
+    const angle = (Math.PI * 2 * i) / 8;
+    brick.style.setProperty('--scatter-x', `${Math.cos(angle) * 90}px`);
+    brick.style.setProperty('--scatter-y', `${Math.sin(angle) * 70}px`);
+    document.body.appendChild(brick);
+    brick.addEventListener('animationend', () => brick.remove(), { once: true });
+  }
+}
+
+document.querySelector('.brand').addEventListener('click', (event) => scatterBricks(event.currentTarget));
+document.querySelector('.secret-brick').addEventListener('click', (event) => {
+  document.getElementById('secret-message').textContent = 'Znaleziony! Jesteś mistrzem klockowych poszukiwań! ✨';
+  scatterBricks(event.currentTarget);
+});
